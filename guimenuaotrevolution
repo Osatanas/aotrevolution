@@ -1,0 +1,59 @@
+-- GUI Setup
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local KillAuraButton = Instance.new("TextButton")
+local SpeedButton = Instance.new("TextButton")
+local AutoFarmButton = Instance.new("TextButton")
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0, 200, 0, 150)
+Frame.Position = UDim2.new(0, 50, 0, 50)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+
+-- Kill Aura Button
+KillAuraButton.Parent = Frame
+KillAuraButton.Size = UDim2.new(0, 180, 0, 30)
+KillAuraButton.Position = UDim2.new(0, 10, 0, 10)
+KillAuraButton.Text = "Kill Aura"
+KillAuraButton.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+KillAuraButton.MouseButton1Click:Connect(function()
+    print("Kill Aura ativado")
+    -- Exemplo de lógica de Kill Aura
+    while true do
+        task.wait(0.5)
+        for _, v in pairs(game.Workspace:GetChildren()) do
+            if v:FindFirstChild("Humanoid") and v:FindFirstChild("HumanoidRootPart") then
+                if (v.HumanoidRootPart.Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude < 10 then
+                    v.Humanoid:TakeDamage(50)
+                end
+            end
+        end
+    end
+end)
+
+-- Speed Boost Button
+SpeedButton.Parent = Frame
+SpeedButton.Size = UDim2.new(0, 180, 0, 30)
+SpeedButton.Position = UDim2.new(0, 10, 0, 50)
+SpeedButton.Text = "Speed Boost"
+SpeedButton.BackgroundColor3 = Color3.fromRGB(0, 100, 0)
+SpeedButton.MouseButton1Click:Connect(function()
+    print("Speed Boost ativado")
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+end)
+
+-- Auto Farm Button
+AutoFarmButton.Parent = Frame
+AutoFarmButton.Size = UDim2.new(0, 180, 0, 30)
+AutoFarmButton.Position = UDim2.new(0, 10, 0, 90)
+AutoFarmButton.Text = "Auto Farm"
+AutoFarmButton.BackgroundColor3 = Color3.fromRGB(0, 0, 100)
+AutoFarmButton.MouseButton1Click:Connect(function()
+    print("Auto Farm ativado")
+    -- Exemplo genérico de auto farm
+    while true do
+        task.wait(1)
+        game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Farm"):FireServer()
+    end
+end)
